@@ -166,6 +166,11 @@ h2.title{ font-size:clamp(2rem,5vw,3.4rem); max-width:18ch; }
 .mention-bar b{ color:var(--ink); }
 .mention-bar .ico{ flex:0 0 auto; width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff; background:#141416; }
 .mention-bar .ico svg{ width:18px; height:18px; }
+.holiday{ margin:0 0 1.4rem; padding:1rem 1.2rem; border-radius:var(--r-s); display:flex; gap:.9rem; align-items:center; font-size:.95rem; color:var(--ink-2); }
+.holiday b{ color:var(--ink); }
+.holiday .ico{ flex:0 0 auto; width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff; background:#141416; }
+.holiday .ico svg{ width:18px; height:18px; }
+.visit-card .holiday{ margin:1.2rem 0 0; }
 
 /* ---------- Media + why ---------- */
 .media-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,4vw,60px); align-items:center; }
@@ -439,6 +444,10 @@ h2.title{ font-size:clamp(2rem,5vw,3.4rem); max-width:18ch; }
         </a>
       </div>
     </div>
+    <div class="holiday glass" data-holiday>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div><b>Holiday hours:</b> our opening hours over Christmas and New Year may differ from usual. We reopen on Thursday 7 January 2027.</div>
+    </div>
     <div class="mention-bar glass">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg></div>
       <div><b>Booking the New Patient Special?</b> Add "New Patient Special" in the notes when you book online, or mention it when you call, so your $275 exam, scale and clean is applied.</div>
@@ -639,7 +648,7 @@ h2.title{ font-size:clamp(2rem,5vw,3.4rem); max-width:18ch; }
     </div>
     <div class="pay-grid">
       <div class="pay glass reveal"><span class="flag">In-house</span><h3>Interest-free plans</h3><p>Spread the cost of major treatment across manageable payments, with no interest charged.</p></div>
-      <div class="pay glass reveal"><span class="flag">SuperCare</span><h3>Pay with your super</h3><p>Access your superannuation for eligible dental treatment. 99% approval, no approval no fee.</p></div>
+      <div class="pay glass reveal"><span class="flag">Super for Health</span><h3>Pay with your super</h3><p>Super for Health can help you apply to access your superannuation for eligible dental treatment.</p></div>
       <div class="pay glass reveal"><span class="flag">humm</span><h3>Pay over 12 to 24 months</h3><p>Fortnightly, interest-free repayments spread across up to two years.</p></div>
       <div class="pay glass reveal"><span class="flag">HICAPS</span><h3>Claim on the spot</h3><p>Use your health fund card and claim your rebate instantly, then only pay the gap.</p></div>
       <div class="pay glass reveal"><span class="flag">Afterpay</span><h3>Pay in 4</h3><p>Split your treatment into four fortnightly payments, interest-free.</p></div>
@@ -665,6 +674,10 @@ h2.title{ font-size:clamp(2rem,5vw,3.4rem); max-width:18ch; }
         <li data-day="6"><span>Saturday</span><b>Closed</b></li>
         <li data-day="0"><span>Sunday</span><b>Closed</b></li>
       </ul>
+      <div class="holiday glass" data-holiday>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><b>Holiday hours:</b> our opening hours over Christmas and New Year may differ from usual. We reopen on Thursday 7 January 2027.</div>
+      </div>
       <div class="visit-block">
         <b>Address</b>
         <p><a href="https://maps.app.goo.gl/Bv1ysTtSitVbJX6E8" target="_blank" rel="noopener">Shop 3, 110–114 Hampden Rd, Artarmon NSW 2064</a></p>
@@ -765,6 +778,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   });
   var row = document.querySelector('[data-hours] [data-day="'+now.day+'"]');
   if(row) row.classList.add('today');
+})();
+
+/* ---------- Holiday notice: hides itself once the practice reopens ---------- */
+(function(){
+  var REOPEN = '2027-01-07';
+  var today = new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney'}).format(new Date());
+  if(today >= REOPEN){ document.querySelectorAll('[data-holiday]').forEach(function(el){ el.remove(); }); }
 })();
 
 /* ---------- Click-to-play Vimeo facades ---------- */
