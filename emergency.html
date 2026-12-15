@@ -432,7 +432,7 @@ h2.title{ font-size:clamp(2rem,5vw,3.4rem); max-width:18ch; }
     </div>
     <div class="holiday glass" data-holiday>
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-      <div><b>Holiday hours:</b> our opening hours over Christmas and New Year may differ from usual. We reopen on Thursday 7 January 2027. Please call before coming in.</div>
+      <div><b>Holiday closure:</b> we're closed from Friday 18 December and reopen on Thursday 7 January 2027. You can still book online now for an appointment from 7 January. For severe swelling, bleeding or a facial injury while we're closed, call 000 or go to your nearest hospital.</div>
     </div>
     <div class="mention-bar glass">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
@@ -525,7 +525,7 @@ h2.title{ font-size:clamp(2rem,5vw,3.4rem); max-width:18ch; }
       </ul>
       <div class="holiday glass" data-holiday>
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-      <div><b>Holiday hours:</b> our opening hours over Christmas and New Year may differ from usual. We reopen on Thursday 7 January 2027. Please call before coming in.</div>
+      <div><b>Holiday closure:</b> we're closed from Friday 18 December and reopen on Thursday 7 January 2027. You can still book online now for an appointment from 7 January. For severe swelling, bleeding or a facial injury while we're closed, call 000 or go to your nearest hospital.</div>
     </div>
       <div class="visit-block">
         <b>Address</b>
@@ -631,9 +631,15 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---------- Holiday notice: hides itself once the practice reopens ---------- */
 (function(){
-  var REOPEN = '2027-01-07';
+  var CLOSED_FROM = '2026-12-18', REOPEN = '2027-01-07';
   var today = new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney'}).format(new Date());
-  if(today >= REOPEN){ document.querySelectorAll('[data-holiday]').forEach(function(el){ el.remove(); }); }
+  if(today >= REOPEN){ document.querySelectorAll('[data-holiday]').forEach(function(el){ el.remove(); }); return; }
+  if(today >= CLOSED_FROM){
+    document.querySelectorAll('[data-status]').forEach(function(el){
+      el.classList.remove('is-open'); el.classList.add('is-closed');
+      el.querySelector('.txt').textContent = 'Closed for the holidays, reopening Thu 7 Jan';
+    });
+  }
 })();
 
 /* ---------- Reveal on scroll (desktop) ---------- */
